@@ -244,7 +244,13 @@ void PlayerSkillsEx::Install(SKSE::Trampoline& trampoline)
 
 	_IsReadyToLevelUp = trampoline.write_call<5>(Offset::Console::UpdateLevel.address() + OFFSET(0x2A, 0x2A, 0x2A), IsReadyToLevelUp_Hook);
 	trampoline.write_call<5>(Offset::Console::UpdateLevel.address() + OFFSET(0x48, 0x48, 0x48), IsReadyToLevelUp_Hook);
-	trampoline.write_call<5>(Offset::PlayerCharacter::WakeUp.address() + OFFSET(0x37, 0x37, 0x5E), IsReadyToLevelUp_Hook);
+#ifdef SKYRIMVR
+	const bool hasCanProcessId = REL::IDDatabase::get().IsVRAddressLibraryAtLeastVersion(Plugin::NAME.data(), Offset::StatsMenu::CanProcessLibraryVersion);
+	const auto levelUpCheckCaller = hasCanProcessId ? Offset::StatsMenu::CanProcess.address() : Offset::PlayerCharacter::WakeUp.address();
+	trampoline.write_call<5>(levelUpCheckCaller + 0x5E, IsReadyToLevelUp_Hook);
+#else
+	trampoline.write_call<5>(Offset::PlayerCharacter::WakeUp.address() + OFFSET(0x37, 0x37, 0x37), IsReadyToLevelUp_Hook);
+#endif
 	trampoline.write_call<5>(Offset::StatsMenu::ProcessMessage.address() + OFFSET(0xF23, 0xFA7, 0x100E), IsReadyToLevelUp_Hook);
 	trampoline.write_call<5>(Offset::TweenMenu::StartMenuOpenAnim.address() + OFFSET(0x72, 0x72, 0x72), IsReadyToLevelUp_Hook);
 
