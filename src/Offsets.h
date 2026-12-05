@@ -63,6 +63,11 @@ namespace RE
 			constexpr auto ProcessMessage = RELOCATION_ID(51638, 52510);
 			constexpr auto InitSkills = RELOCATION_ID(51652, 52525);
 			constexpr auto UpdateDescriptionCard = RELOCATION_ID(51654, 52527);
+#ifdef SKYRIMVR
+			constexpr auto CanProcess = REL::ID(51645);
+			// VR Address Library release that added CanProcess; earlier releases resolve PlayerCharacter::WakeUp to it.
+			constexpr auto CanProcessLibraryVersion = "0.312.0";
+#endif
 		}
 
 		namespace ConfirmLevelUpAttributeCallback
